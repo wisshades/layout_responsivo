@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Cabeçalho */
+.header {
+  width: 1200px;
+  background: #d2eecb;
+  color: #000; /* Mudei para preto para ficar visível */
+  text-align: center;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+}
+
+/* Layout principal - DESKTOP */
+.layout {
+  display: flex;
+  width: 1200px;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Colunas laterais */
+.sidebar-left,
+.sidebar-right {
+  width: 300px;
+  background: #ddd;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Esconde texto "300px" de forma acessível */
+.sidebar-left p,
+.sidebar-right p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Imagens nas sidebars */
+.sidebar-left::before,
+.sidebar-right::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.sidebar-left::before {
+  background-image: url(img/direita.jfif);
+}
+
+.sidebar-right::before {
+  background-image: url(img/esquerda.jfif);
+}
+
+/* Conteúdo central */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.top, .bottom {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.box {
+  width: 250px;
+  aspect-ratio: 1 / 1;
+  background: #eee;
+  border: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========== RESPONSIVIDADE ========== */
+
+/* Tablet (1024px para baixo) */
+@media (max-width: 1024px) {
+  .header, .layout {
+    width: 95%;
+    max-width: 100%;
+  }
+
+  .layout {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .sidebar-left,
+  .sidebar-right {
+    width: 100%;
+    height: 200px;
+  }
+
+  .top, .bottom {
+    flex-wrap: wrap;
+  }
+
+  .box {
+    width: calc(50% - 10px);
+    max-width: 250px;
+  }
+}
+
+/* Mobile (768px para baixo) */
+@media (max-width: 768px) {
+  .header {
+    width: 100%;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 0;
+  }
+
+  .layout {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .sidebar-left,
+  .sidebar-right {
+    height: 150px;
+  }
+
+  .top, .bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .box {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* Mobile Pequeno (480px para baixo) */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.3rem;
+  }
+
+  .sidebar-left,
+  .sidebar-right {
+    height: 120px;
+  }
+
+  .box {
+    max-width: 100%;
+  }
+}
